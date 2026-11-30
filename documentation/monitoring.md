@@ -460,3 +460,25 @@ Confirmed that the alerts displayed a recovery time of 07:26:24 PM in the Zabbix
 ### Outcome
 
 Successfully configured and validated custom CPU monitoring, high CPU alert generation, and automatic problem recovery using Zabbix 7.0.32.
+
+### Day 15 — Automated System Health Monitoring Using Cron
+
+**Objective:** Schedule the Python system health monitoring script to execute automatically at regular intervals.
+
+**Implementation:**
+- Configured a cron job for the Linux user `gangster`.
+- Scheduled the script to run every five minutes.
+- Used the Python 3 interpreter and the script located at `/home/gangster/system_health_check.py`.
+
+**Cron Configuration:**
+```bash
+*/5 * * * * /usr/bin/python3 /home/gangster/system_health_check.py
+```
+
+**Verification:**
+- Confirmed the cron entry using `crontab -l`.
+- Verified that the script executed automatically.
+- Checked `/home/gangster/system_health.log` for timestamped entries.
+- Confirmed that CPU, memory, and disk utilization were logged at five-minute intervals.
+
+**Result:** Automated system health monitoring was successfully configured and validated.
