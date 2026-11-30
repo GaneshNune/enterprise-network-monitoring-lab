@@ -503,3 +503,22 @@ sudo tail -n 20 /var/log/auth.log
 - Observed cron-related entries associated with scheduled tasks.
 
 **Result:** Practiced Linux log analysis and verified system, SSH, authentication, and scheduled-task activity using native Linux logging tools.
+
+### Day 17 — Security Event Investigation
+
+**Objective:** Review Linux authentication logs to identify and interpret potential SSH security events.
+
+**Commands Used:**
+```bash
+sudo grep -Ei "Failed password|Accepted password|Invalid user" /var/log/auth.log | tail -n 30
+sudo grep -Ei "Failed password|Invalid user" /var/log/auth.log | tail -n 20
+```
+
+**Investigation Findings:**
+- Identified successful SSH password authentication events for user `gangster`.
+- Observed the source IP address `192.168.196.1` for the successful login events.
+- Searched the authentication log for failed password attempts and invalid usernames.
+- No matching failed-password or invalid-user entries were returned by the investigation command.
+- Distinguished normal `sudo` command activity from SSH authentication events.
+
+**Result:** Performed a basic security-log investigation and documented the observed authentication activity.
