@@ -482,3 +482,24 @@ Successfully configured and validated custom CPU monitoring, high CPU alert gene
 - Confirmed that CPU, memory, and disk utilization were logged at five-minute intervals.
 
 **Result:** Automated system health monitoring was successfully configured and validated.
+
+### Day 16 — Linux Log Monitoring and Analysis
+
+**Objective:** Review Linux system, service, and authentication logs to understand system activity and troubleshoot events.
+
+**Commands Used:**
+```bash
+sudo journalctl -p warning --since "today"
+sudo journalctl -n 30
+sudo journalctl -u ssh --since "today"
+sudo tail -n 20 /var/log/auth.log
+```
+
+**Activities Performed:**
+- Reviewed warning and error-level system journal entries.
+- Inspected SSH service startup and connection logs.
+- Verified successful SSH password authentication.
+- Identified user session and `sudo` activity in authentication logs.
+- Observed cron-related entries associated with scheduled tasks.
+
+**Result:** Practiced Linux log analysis and verified system, SSH, authentication, and scheduled-task activity using native Linux logging tools.
