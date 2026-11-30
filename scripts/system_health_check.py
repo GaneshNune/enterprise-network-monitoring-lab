@@ -61,9 +61,11 @@ def check_status(name, usage, threshold):
     if usage >= threshold:
         print(f"WARNING: {name} usage is high!")
         logging.warning(f"{name} usage is high: {usage}%")
+        return "WARNING"
     else:
         print(f"OK: {name} usage is normal.")
         logging.info(f"{name} usage is normal: {usage}%")
+        return "OK"
 
 def main():
     print("=" * 40)
@@ -80,10 +82,21 @@ def main():
 
     print("-" * 40)
 
-    check_status("CPU", cpu, 80)
-    check_status("Memory", memory, 85)
-    check_status("Disk", disk, 85)
+    cpu_status = check_status("CPU", cpu, 80)
+    memory_status = check_status("Memory", memory, 85)
+    disk_status = check_status("Disk", disk, 85)
 
+    if "WARNING" in [cpu_status, memory_status, disk_status]:
+        overall_status = "WARNING"
+    else:
+        overall_status = "OK"
+
+    summary = (
+        f"Overall System Health: {overall_status} | "
+        f"CPU: {cpu}% | Memory: {memory}% | Disk: {disk}%"
+        )
+    print(summary)
+    logging.info(summary)
     print("=" * 40)
 
 
